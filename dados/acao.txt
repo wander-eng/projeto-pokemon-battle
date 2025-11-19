@@ -1,0 +1,4 @@
+1;Investida;20;20;100
+2;Pancada;30;40;200
+3;Megasoco;50;70;500
+4;Mordida;40;55;300

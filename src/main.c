@@ -1,7 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "menu.h"
+#include "persistencia.h"
+#include "pokedex.h"
+#include "pokemon.h"
+#include "acao.h"
+#include "equipe.h"
+#include "treinador.h"
+#include "batalha.h"
+#include "turno.h"
+#include "resultado.h"
+#include "estatistica.h"
+#include "ranking.h"
 
-/* run this program using the console pauser or add your own getch, system("pause") or input loop */
 
 int main(int argc, char *argv[]) {
 	int opcao;
