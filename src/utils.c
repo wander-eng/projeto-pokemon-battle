@@ -19,6 +19,7 @@ void exibir_aviso(const char* mensagem) {
 void limpar_tela() {
     printf("\x1b[2J\x1b[H");
     fflush(stdout);
+    //system("cls");
 }
 
 void pausar() {

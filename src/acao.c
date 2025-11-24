@@ -8,7 +8,6 @@ acao acoes[MAX_ACAO];//Declaração do vetor global estático
 int acoes_tam = 0; //Representa o tamanho atual do vetor global
 static int proximo_id_acao = 1; //Variável para evitar repetição de ids
 
-
 //FUNÇÕES CRUD
 // Adiciona nova ação ao jogo | retorna 1 se sucesso e 0 se falhou
 int criar_acao(char* nome, int poder, int custo_sp, int preco){
@@ -105,7 +104,7 @@ void atualizar_acao(int id_acao,int opcao){
 					campo_at = &atualizador->preco;
 				}
 				//lendo o valor a ser atualizado:
-				printf("Digite o novo %s (atual: %s):\n", campo_nome[opcao], atualizador->nome);
+				printf("Digite o novo %s (atual: %s):\n", campo_nome[opcao], *campo_at);
 				if (scanf("%d", &novo_valor) == 1 && novo_valor >= 0) {
 				//Se conseguiu ler E valor >= 0 então sucesso
 					*campo_at = novo_valor;

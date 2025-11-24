@@ -15,6 +15,7 @@
 #include "ranking.h"
 #include "utils.h"
 int main() {
+	limpar_buffer();
     carregar_tudo();
     menu_principal();
     salvar_tudo();
