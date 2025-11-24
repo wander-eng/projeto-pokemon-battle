@@ -1,0 +1,67 @@
+# Project: Pokemon_Battle
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = main.o acao.o batalha.o equipe.o estatistica.o menu.o persistencia.o pokedex.o pokemon.o ranking.o resultado.o treinador.o turno.o utils.o
+LINKOBJ  = main.o acao.o batalha.o equipe.o estatistica.o menu.o persistencia.o pokedex.o pokemon.o ranking.o resultado.o treinador.o turno.o utils.o
+LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc
+INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Users/Wande/Desktop/ESTUDOS/COMPUTAÇÃO/C/Projeto-Pokemon-Battle/include"
+CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++" -I"C:/Users/Wande/Desktop/ESTUDOS/COMPUTAÇÃO/C/Projeto-Pokemon-Battle/include"
+BIN      = Pokemon_Battle.exe
+CXXFLAGS = $(CXXINCS) -std=c99
+CFLAGS   = $(INCS) -std=c99
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.c
+	$(CC) -c main.c -o main.o $(CFLAGS)
+
+acao.o: acao.c
+	$(CC) -c acao.c -o acao.o $(CFLAGS)
+
+batalha.o: batalha.c
+	$(CC) -c batalha.c -o batalha.o $(CFLAGS)
+
+equipe.o: equipe.c
+	$(CC) -c equipe.c -o equipe.o $(CFLAGS)
+
+estatistica.o: estatistica.c
+	$(CC) -c estatistica.c -o estatistica.o $(CFLAGS)
+
+menu.o: menu.c
+	$(CC) -c menu.c -o menu.o $(CFLAGS)
+
+persistencia.o: persistencia.c
+	$(CC) -c persistencia.c -o persistencia.o $(CFLAGS)
+
+pokedex.o: pokedex.c
+	$(CC) -c pokedex.c -o pokedex.o $(CFLAGS)
+
+pokemon.o: pokemon.c
+	$(CC) -c pokemon.c -o pokemon.o $(CFLAGS)
+
+ranking.o: ranking.c
+	$(CC) -c ranking.c -o ranking.o $(CFLAGS)
+
+resultado.o: resultado.c
+	$(CC) -c resultado.c -o resultado.o $(CFLAGS)
+
+treinador.o: treinador.c
+	$(CC) -c treinador.c -o treinador.o $(CFLAGS)
+
+turno.o: turno.c
+	$(CC) -c turno.c -o turno.o $(CFLAGS)
+
+utils.o: utils.c
+	$(CC) -c utils.c -o utils.o $(CFLAGS)
