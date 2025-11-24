@@ -31,6 +31,7 @@ void carregar_acao(const char *caminho){
 		printf("ERRO: Não foi possível abrir %s para leitura. Criando vazio.\n",caminho);
 		acoes_tam = 0;
 		set_proximo_id_acao(1);
+		pausar();
 		return;
 	}
 	
@@ -46,6 +47,9 @@ void carregar_acao(const char *caminho){
 	}
 	set_proximo_id_acao(maior_id+1);
 	fclose(f);
+	
+	printf("arquivo lido com sucesso!");
+	pausar();
 }
 
 void salvar_acao(const char *caminho){

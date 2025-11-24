@@ -66,6 +66,57 @@ void menu_principal(){
 	}while(opcao!=0);
 }
 
+
+//[OPÇÃO 2]: GERENCIAR POKEDEX:
+void menu_pokedex(){
+	int opcao;
+	do{
+		limpar_tela();
+		printf("GERENCIAMENTO DA POKEDEX\n");
+		printf("1. Criar nova especie\n"); 
+		printf("2. Listar especies\n");    
+		printf("3. Atualizar pokedex\n");
+		printf("4. Deletar especie\n");	
+		printf("0. Sair\n");	//Essa opção encerra o menu atual e sobe para o menu nivel acima.
+
+		scanf("%d",&opcao);
+		limpar_buffer();
+		
+		switch (opcao){
+			case 1:
+				menu_criar_pokedex();
+			break;
+			case 2:
+				menu_listar_pokedex(); 
+			break;
+			case 3:
+				menu_atualizar_pokedex();
+			break;
+			case 4:
+				menu_deletar_pokedex();	
+			break;
+			case 0:
+				printf("Saindo...\n");
+			break;
+			default:
+				printf("Opcao invalida! Tente novamente!\n");
+				pausar();
+				continue;
+			break;	
+		}	
+	}while(opcao != 0);
+}
+void menu_criar_pokedex(){
+}
+void menu_listar_pokedex(){
+}
+void menu_atualizar_pokedex(){
+}
+void menu_deletar_pokedex(){
+}
+
+
+
 //[OPÇÃO 5]: Gerenciar ações de pokemons
 void menu_acao(){
 	int opcao;
@@ -218,7 +269,7 @@ void menu_atualizar_acao(){
 	        }
 			pausar(); //Pede para o usuário pressionar enter para continuar
 		}while(opcao!=0);
-		printf("Alterações salvas para o ID %d. Deseja atualizar outra Ação? (S/N)\n", id_att);
+		printf("Deseja atualizar outra Ação? (S/N)\n");
         scanf(" %c", &resposta);
         limpar_buffer();
 		resposta = toupper(resposta);
@@ -227,19 +278,13 @@ void menu_atualizar_acao(){
 
 void menu_deletar_acao(){
 	int id_del;
-	int controle;
 	char continuar;
 	do{
 		limpar_tela();
 		printf("Informe o id da ação a ser deletada:\n");
 		scanf("%d",&id_del);
 		limpar_buffer();
-		controle = deletar_acao(id_del);
-		if(controle == 0){
-			printf("ERRO: Ação não encontrada!\n");
-		}else{
-			printf("Ação deletada com sucesso!\n");
-		}
+		deletar_acao(id_del);
 		do{
 			printf("Deseja deletar outra ação? [S/N]\n");
 			if(scanf(" %c",&continuar) != 1){

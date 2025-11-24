@@ -105,6 +105,7 @@ void atualizar_acao(int id_acao,int opcao){
 					campo_at = &atualizador->preco;
 				}
 				//lendo o valor a ser atualizado:
+				printf("Digite o novo %s (atual: %s):\n", campo_nome[opcao], atualizador->nome);
 				if (scanf("%d", &novo_valor) == 1 && novo_valor >= 0) {
 				//Se conseguiu ler E valor >= 0 então sucesso
 					*campo_at = novo_valor;
@@ -113,7 +114,7 @@ void atualizar_acao(int id_acao,int opcao){
 					break;
 				} else {
 				// Senão é erro e tem que tentar de novo (continue)
-					printf("? Entrada invalida ou valor negativo!\n");
+					printf("Entrada invalida ou valor negativo!\n");
 					limpar_buffer();
 					continue;
 				}				

@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "utils.h"
+
 #include "menu.h"
 #include "persistencia.h"
 #include "pokedex.h"
@@ -13,7 +13,7 @@
 #include "resultado.h"
 #include "estatistica.h"
 #include "ranking.h"
-
+#include "utils.h"
 int main() {
     carregar_tudo();
     menu_principal();
