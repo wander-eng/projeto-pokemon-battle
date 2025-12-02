@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../include/treinador.h"
+#include <treinador.h>
 
 treinador treinadores[MAX_TREINADOR];
 int treinadores_tam = 0;
