@@ -1,4 +1,4 @@
-#ifndef TREINADOR_H
+#define TREINADOR_H
 #define TREINADOR_H
 #define MAX_TREINADOR 100
 
