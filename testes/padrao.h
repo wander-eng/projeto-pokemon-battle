@@ -18,11 +18,11 @@ typedef struct {
 
 typedef struct {
     int id_pokemon;//id do pokemon em si, usado na struct "Equipe"
-    int id_especie;//id do pokemon na base de dados (Pokedex)
+    int id_pokedex;//id do pokemon na base de dados (Pokedex)
     int hp_atual; //hp da cópia do pokemon, usado na batalha
     int sp_atual; //sp da cópia do pokemon, usado na batalha
     int vivo; //1=ainda vivo 0= desmaiou
-} Pokemon;
+} Pokemon;//Esmeralda
 
 typedef struct {
     int id_acao; //id da ação;
@@ -37,14 +37,14 @@ typedef struct {
     char nome[50];//nome da equipe;
     int pokemon_ids[3];//vetor com ids dos pokemons da equipe
     int id_treinador;//id do treinador
-} Equipe;
+} Equipe; //Luiz Felipe
 
 typedef struct {
     int id_treinador;
     char nome[50]; //nome do treinador
     int pontos;//pontos utilizados para aquisição de ações
-    int id_equipes[3];// vetor com o id das equipes treinadas por esse treinador
-} Treinador;
+    int id_equipe;// vetor com o id das equipes treinadas por esse treinador
+} Treinador;  //Rafael
 
 typedef struct {
     int id;                       // ID único (começa em 1)
@@ -76,7 +76,7 @@ typedef struct {
 } Turno;
 
 typedef struct {
-    int id_;                    // ID único do resultado
+    int resultado_id;                    // ID único do resultado
     int batalha_id;           // ID da batalha correspondente
     int vencedor_id;          // ID da equipe vencedora
     int perdedor_id;          // ID da equipe perdedora
@@ -84,20 +84,17 @@ typedef struct {
     int total_dano;           // Dano total causado
     char mvp_pokemon[50];     // Nome do Pokemon destaque
     char duracao[10];         // Tempo de duração (MM:SS)
-    int experiencia_ganha;    // XP distribuído
-} Resultado;
+    int pontos_ganhos;    // pontos distribuído
+} resultado;
 
 typedef struct {
     int id;                    // ID único do registro
     int total_batalhas;       // Total de batalhas realizadas
     int total_turnos;         // Soma de todos os turnos
     float media_turnos;       // Média de turnos por batalha
-    char pokemon_popular[50]; // Pokemon mais usado
-    char acao_popular[50];    // Ação mais usada
     int maior_dano;           // Maior dano registrado
     char melhor_equipe[50];   // Equipe com mais vitórias
-    char data_atualizacao[20]; // Última atualização
-} Estatisticas;
+} estatistica;
 
 typedef struct {
     int id;                    // ID único do registro
@@ -109,7 +106,7 @@ typedef struct {
     int derrotas;             // Total de derrotas
     float aproveitamento;     // Percentual de vitórias
     int sequencia_vitorias;   // Vitórias consecutivas atual
-} Ranking;
+} ranking;
 
 // Pokedex variável global (serve como catálogo dos pokemons base)
 Pokedex Lista[200];

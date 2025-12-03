@@ -12,7 +12,7 @@ typedef struct {
     int atk_base; //atk = modificador de ataque
     int def_base; //def = modificador de defesa
     int vel_base; // define quem age primeiro
-    int acao_id[4]; //vetor de ações, sendo que a ação de descanso é comum a todos
+    int acao_id[3]; //vetor de ações
 } pokedex;
 
 // avisando que existe a Variável Global no código fonte (acao.c)
@@ -20,7 +20,7 @@ extern pokedex pokedex_catalogo[MAX_POKEDEX];
 extern int pokedex_tam;
 
 //FUNÇÕES CRUD:
-int criar_pokedex(char* nome, int hp_base, int sp_base, int atk_base, int def_base, int vel_base, int acao_id[4]);                    // Adiciona nova especie ao jogo
+int criar_pokedex(char* nome, int hp_base, int sp_base, int atk_base, int def_base, int vel_base, int acao_id[3]);                    // Adiciona nova especie ao jogo
 void listar_pokedex();                                  // Exibe todos os pokemons cadastrados na pokedex
 void atualizar_pokedex(int id_pokedex,int opcao);        // Atualiza dados de uma especie
 int deletar_pokedex(int id_pokedex);                       // Remove especie do jogo | Retorna: 1=sucesso, 0=não encontrado

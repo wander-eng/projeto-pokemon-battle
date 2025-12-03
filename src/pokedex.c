@@ -13,7 +13,7 @@ static int proximo_id_pokedex = 1; //Variável para evitar repetição de ids
 
 //FUNÇÕES CRUD
 // Adiciona nova especie ao jogo | retorna 1 se sucesso e 0 se falhou
-int criar_pokedex(char* nome, int hp_base, int sp_base, int atk_base, int def_base, int vel_base, int acao_id[4]){
+int criar_pokedex(char* nome, int hp_base, int sp_base, int atk_base, int def_base, int vel_base, int acao_id[3]){
 	//verificar se há espaço no vetor de especies
 	if (pokedex_tam >= MAX_POKEDEX){
 		printf("ERRO: Limite máximo da pokedex atingido.\n");
@@ -39,18 +39,9 @@ int criar_pokedex(char* nome, int hp_base, int sp_base, int atk_base, int def_ba
     nova.atk_base = atk_base;    
     nova.def_base = def_base;
     nova.vel_base = vel_base;
-	for (int i = 0; i < 4; i++) {
+	for (int i = 0; i < 3; i++) {
 	    nova.acao_id[i] = acao_id[i];
-	}// ao inves de fazer a escolha das 4 ações aqui, ele ja recebe do menu o vetor com as ações escolhidas.
-	
-    /*listar_acao();
-    printf("Escolha as quatro ações do novo pokemon:\n");
-    int i;
-    for(i=0;i<4;i++){
-    	printf("ID da %da ação:\n");
-    	scanf("%d",&nova.acao_id[i]);
-    	limpar_buffer();
-	} isso vai no menu*/    
+	} 
 	
     pokedex_catalogo[pokedex_tam] = nova;
     proximo_id_pokedex++;
@@ -77,14 +68,14 @@ void listar_pokedex(){
             pokedex_catalogo[i].def_base,
             pokedex_catalogo[i].vel_base);
         printf("  Ações: ");
-        for (int j = 0; j < 4; j++) {
+        for (int j = 0; j < 3; j++) {
             acao* act = obter_acao(pokedex_catalogo[i].acao_id[j]);
             if (act != NULL) {
                 printf("%s", act->nome);
             } else {
                 printf("N/A");
             }
-            if (j < 3) printf(", ");
+            if (j < 2) printf(", ");
         }
         printf("\n");
     }
@@ -158,7 +149,7 @@ void atualizar_pokedex(int id_pokedex,int opcao){
 				int escolha;
         		int i;
 				
-				for (i = 0; i < 4; i++) {
+				for (i = 0; i < 3; i++) {
 					acao* att = obter_acao(atualizador->acao_id[i]);
 					const char* nome_acao;
 					if (att != NULL) {

@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-
+#include <locale.h>
 #include "menu.h"
 #include "persistencia.h"
 #include "pokedex.h"
@@ -15,7 +15,7 @@
 #include "ranking.h"
 #include "utils.h"
 int main() {
-	limpar_buffer();
+	setlocale(LC_ALL, "Portuguese");
     carregar_tudo();
     menu_principal();
     salvar_tudo();
