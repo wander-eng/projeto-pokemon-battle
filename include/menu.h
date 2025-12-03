@@ -48,4 +48,14 @@ void menu_listar_acao();
 void menu_atualizar_acao();
 void menu_deletar_acao();
 
+//[OPÇÃO 6]FUNÇÕES ESTATISTICA:
+void menu_estatistica();
+void exibir_estatistica(); 
+void limpar_estatistica();
+
+//[OPÇÃO 7]RANKING:
+void menu_ranking();
+void exibir_ranking(); 
+void limpar_ranking();
+
 #endif

@@ -26,7 +26,7 @@ extern int batalha_tam;
 
 int iniciar_batalha(int equipe_a_id, int equipe_b_id); //Cria uma nova instancia de batalha. Defino o id das equipes em batalha, status = 0 (em andamento).
 int perguntar_pokemon(int id_equipe); //Chamada no começo da batalha e também toda vez que um pokemon desmaiar. Pergunta ao usuário qual será o pokemon ativo e depois atualiza os campos pokemon_ativo_eq da equipe.
-int calcular_dano(pokemon *atacante, acao *acao_usada, pokemon *defensor);  //Calcula o dano usando o poder da açãoe o atk do atacante e subtrai da defesa do defensor.
+int calcular_dano(pokemon *atacante, pokemon *defensor, acao *acao_usada);  //Calcula o dano usando o poder da açãoe o atk do atacante e subtrai da defesa do defensor.
 int perguntar_acao(int id_pokemon_ativo);//função para perguntar a ação a ser usada de um pokemon e depois do outro. Ela tem como retorno o id da ação usada. Com isso posso chamar obter_acao posteriormente para obter um ponteiro para a respectiva ação.
 int definir_ordem(int id_pokemon_eq1, int id_pokemon_eq2); //Função para comparar vel dos pokemons e definir a ordem de ação. Retorna 1 ou 2.
 void verificar_nocaute(batalha *batalha_atual, pokemon *pkm_instancia, int num_equipe); //Verificação se SP ou HP de pokemon_ativo são <=0; Caso sim, pokemons_derrotados_eq++ e pokemon->vivo = 0 e, além disso, se pokemons_derrotados_eq<3 pedir substituto (menu_trocar_pokemon) senão  a batalha termina.

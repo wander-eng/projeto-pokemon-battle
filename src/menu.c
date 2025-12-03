@@ -49,10 +49,10 @@ void menu_principal(){
 				menu_acao();
 			break;
 			case 6:
-				//Estatisticas aqui
+				menu_estatistica();
 			break;
 			case 7:
-				//ranking aqui
+				menu_ranking();
 			break;
 			case 0:
 				printf("Saindo...\n");
@@ -427,11 +427,7 @@ void menu_equipe(){
 		switch (opcao){
 			case 1: menu_criar_equipe(); break;
 			case 2: menu_listar_equipe(); break;
-			case 3:
-				printf("1. Atualizar equipe\n")
-			
-			
-			 menu_atualizar_equipe(); break;
+			case 3: menu_atualizar_equipe(); break;
 			case 4: menu_deletar_equipe(); break;
 			case 0: printf("Voltando...\n"); break;
 			default: printf("Opção inválida! Tente novamente!\n"); pausar(); continue;
@@ -575,7 +571,7 @@ void menu_pokemon(int id_equipe_pai){
         printf("=== GERENCIAR POKÉMONS DA EQUIPE: %s ===\n", eq_ptr->nome);
         printf("1. Listar Pokémons da Equipe\n");
         printf("2. Listar todos os Pokémons do sistema\n");
-        printf("2. Deletar Pokémon de um Slot\n");
+        printf("3. Deletar Pokémon de um Slot\n");
         printf("0. Voltar\n");
         
         if (scanf("%d", &opcao) != 1) { limpar_buffer(); continue; }
@@ -584,7 +580,7 @@ void menu_pokemon(int id_equipe_pai){
         switch(opcao) {
             case 1: menu_listar_pokemon(id_equipe_pai); break;
             case 2: menu_listar_pokemon(); break;
-            case 2: menu_deletar_pokemon(id_equipe_pai); break;
+            case 3: menu_deletar_pokemon(id_equipe_pai); break;
             case 0: printf("Voltando...\n"); break;
             default: printf("Opção inválida!\n"); pausar(); break;
         }

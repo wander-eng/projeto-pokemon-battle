@@ -9,12 +9,14 @@
 #include "equipe.h"
 #include "turno.h"
 #include "utils.h"
+#include "treinador.h"
+#include "resultado.h"
 
 #define CUSTO_SP_DESCANSO 0
 #define RECUPEARACAO_SP_DESCANSO 50
 
-extern batalha batalha_catalogo[MAX_BATALHA];
-extern int batalha_tam;
+batalha batalha_catalogo[MAX_BATALHA];
+int batalha_tam;
 static int proximo_id_batalha = 1; //Variável para evitar repetição de ids
 
 int iniciar_batalha(int equipe_a_id, int equipe_b_id){

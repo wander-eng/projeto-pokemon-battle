@@ -504,13 +504,12 @@ void carregar_estatistica(const char *caminho){
            &estatistica_global.maior_dano,
            &estatistica_global.id_melhor_equipe
            );
-    
     if (lidos == 6) {
         printf("arquivo %s lido com sucesso! Estatisticas carregadas.\n", caminho);
     } else {
          // Se falhou (arquivo vazio ou incompleto), zera a struct global
          memset(&estatistica_global, 0, sizeof(estatistica)); 
-         printf("AVISO: Erro de leitura em estatisticas. Inicializando com zero.\n");
+         printf("AVISO: Arquivo %s vazio ou incompleto. Inicializando com zero.\n", caminho);
     }
     fclose(f);
 }

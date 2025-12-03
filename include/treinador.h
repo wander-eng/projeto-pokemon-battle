@@ -1,13 +1,14 @@
 #ifndef TREINADOR_H
 #define TREINADOR_H
+
 #define MAX_TREINADOR 300
 #include "utils.h"
 
 typedef struct treinador {
-    int id_treinador;
-    char nome[50]; // Nome do treinador (50 caracteres)
-    int pontos;     
-    int id_equipe;  // ID da equipe ativa
+    int id_treinador;
+    char nome[50];
+    int pontos;
+    int id_equipe;
 } treinador;
 
 extern treinador treinadores[MAX_TREINADOR];
@@ -25,3 +26,4 @@ void exibir_treinador(int id_treinador);
 void set_proximo_id_treinador(int novo_id);
 
 #endif
+
