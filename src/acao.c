@@ -69,7 +69,7 @@ void listar_acao(){
 void atualizar_acao(int id_acao,int opcao){
 	acao* atualizador = obter_acao(id_acao); //aqui eu crio um ponteiro apontando para a ação a ser atualizada
 	if (atualizador == NULL) {
-        exibir_erro("Acao nao encontrada!");
+        printf("Ação não encontrada!\n");
         pausar();
         return;
     }

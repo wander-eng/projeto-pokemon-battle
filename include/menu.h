@@ -23,9 +23,7 @@ void menu_deletar_pokedex();
 void menu_equipe();//opção 3 do menu principal
 void menu_criar_equipe();//3.1 CREATE equipe
 void menu_listar_equipe();//3.2 READ equipe
-void menu_atualizar_equipe(); //3.3:colocar aqui um submenu com 2 opções: 
-//3.3.1:"Gerenciar pokemons" vai chamar menu_pokemon()
-//3.3.2: "Modificar equipe" coloque o UPDATE de equipe nessa opção.
+void menu_atualizar_equipe(); //3.3: Atualizar equipe ou menu de gerenciamento de pokemons
 void menu_deletar_equipe(); //3.4 DELETE equipe
 
 //[OPÇÃO 3.3.1] FUNÇÕES MENU POKEMON:

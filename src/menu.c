@@ -21,8 +21,8 @@ void menu_principal(){
 	do{
 		limpar_tela();
 		printf("MENU POKEMON BATTLE\n");
-		printf("1. Batalha 1v1\n"); //Aqui virá a função iniciar batalha
-		printf("2. Gerenciar Pokedex\n"); //CRUD do Pokedex: criação, listar, atualizar já existentes e deletar já existentes
+		printf("1. Batalha 1v1\n");
+		printf("2. Gerenciar Pokedex\n"); 
 		printf("3. Gerenciar Equipes e seus Pokémons\n");
 		printf("4. Gerenciar Treinadores\n");		
 		printf("5. Menu de acoes\n");		
@@ -159,12 +159,13 @@ void menu_iniciar_batalha(){
 
 void menu_historico_batalha(){
 	int opcao;
-	listar_batalhas();
 	do{
+		limpar_tela();
+		listar_batalhas();
 		printf("=====================================================\n");
 		printf("===================MENU DE OPÇÕES:===================\n");
 		printf("1. Ver uma batalha em detalhes\n");
-		printf("2. Voltar ao menur anterior\n");
+		printf("2. Voltar ao menu anterior\n");
 		scanf("%d", &opcao);
 		limpar_buffer();
 		switch (opcao){
@@ -186,7 +187,8 @@ void menu_historico_batalha(){
 void menu_historico_batalha_esp(){
 	int opcao;
 	char continuar;
-	do{
+	do{	
+		limpar_tela();
 		printf("Informe o ID da batalha a ser conferida:\n");
 		scanf("%d",&opcao);
 		limpar_buffer();
@@ -203,8 +205,8 @@ void menu_historico_batalha_esp(){
 				printf("Opção inválida. Por favor, digite 'S' para Sim ou 'N' para Não.\n");
 	            pausar();
 			}
-		}while(continuar!='S');
-	}while(continuar=='S');
+		}while(continuar!='S' && continuar!='N');
+	}while(continuar=='N');
 }
 
 //[OPÇÃO 2]: GERENCIAR POKEDEX:

@@ -505,7 +505,7 @@ void carregar_estatistica(const char *caminho){
            &estatistica_global.id_melhor_equipe
            );
     if (lidos == 6) {
-        printf("arquivo %s lido com sucesso! Estatisticas carregadas.\n", caminho);
+        printf("arquivo %s lido com sucesso!\n", caminho);
     } else {
          // Se falhou (arquivo vazio ou incompleto), zera a struct global
          memset(&estatistica_global, 0, sizeof(estatistica)); 

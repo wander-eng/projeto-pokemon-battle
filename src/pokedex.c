@@ -87,7 +87,7 @@ void atualizar_pokedex(int id_pokedex,int opcao){
 	int sucesso=0;
 	pokedex* atualizador = obter_pokedex(id_pokedex); //aqui eu crio um ponteiro apontando para a especie a ser atualizada
 	if (atualizador == NULL) {
-        exibir_erro("Pokemon nao encontrado!\n");
+        printf("Pokemon não encontrado!\n");
         pausar();
         return;
     }
