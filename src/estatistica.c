@@ -6,10 +6,9 @@
 #include "equipe.h"
 
 // Variável global única para as estatísticas
-estatistica estatistica_global = {0}; // ?? Nome da variável corrigido
+estatistica estatistica_global = {0};
 extern equipe* obter_equipe(int id_equipe);
 
-// ?? CORREÇÃO DE ASSINATURA: Nome da função e parâmetro ajustados
 void atualizar_estatistica(resultado *res, int total_dano) {
     if (res == NULL) return;
 
@@ -29,7 +28,7 @@ void atualizar_estatistica(resultado *res, int total_dano) {
     printf("\n[Estatísticas] Dados globais atualizados.\n");
 }
 
-void exibir_estatistica() { // ?? Nome da função corrigido
+void exibir_estatistica() {
     equipe *eq_melhor = obter_equipe(estatistica_global.id_melhor_equipe);
     const char *melhor_nome = (eq_melhor != NULL) ? eq_melhor->nome : "N/A";
     
@@ -42,7 +41,7 @@ void exibir_estatistica() { // ?? Nome da função corrigido
     printf("==================================================\n");
 }
 
-void limpar_estatistica() { // ?? Nome da função corrigido
+void limpar_estatistica() { 
     memset(&estatistica_global, 0, sizeof(estatistica));
     printf("Estatísticas globais resetadas para zero.\n");
 }

@@ -14,10 +14,10 @@ void menu_historico_batalha_esp();
 
 //[OPÇÃO 2] FUNÇÕES MENU POKEDEX:
 void menu_pokedex(); //opção 2 do menu principal
-void menu_criar_pokedex();
-void menu_listar_pokedex();
-void menu_atualizar_pokedex();
-void menu_deletar_pokedex();
+void menu_criar_pokedex();//CREATE
+void menu_listar_pokedex();//READ
+void menu_atualizar_pokedex();//UPDATE
+void menu_deletar_pokedex();//DELETE
 
 //[OPÇÃO 3] MENU GERENCIAR EQUIPE:
 void menu_equipe();//opção 3 do menu principal

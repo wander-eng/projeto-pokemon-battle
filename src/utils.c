@@ -5,9 +5,11 @@
 
 
 void limpar_tela() {
-    printf("\x1b[2J\x1b[H");
-    fflush(stdout);
-    //system("cls");
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
 }
 
 void pausar() {

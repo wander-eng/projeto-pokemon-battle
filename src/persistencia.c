@@ -287,7 +287,7 @@ void salvar_equipe(const char *caminho){
     }
     
     for(int i = 0; i < equipes_tam; i++){
-        // ?? CORREÇÃO: Formato alterado para escrever os IDs de Pokémon separados por vírgula
+  
         fprintf(f, "%d;%s;%d,%d,%d;%d\n",
         equipes[i].id_equipe, 
         equipes[i].nome,

@@ -29,7 +29,7 @@ int comparar_ranking(const void *a, const void *b) {
     return rank_b->vitorias - rank_a->vitorias; // Mais vitórias primeiro
 }
 
-// Auxiliar para obter registro (CREATE IF NOT EXISTS)
+// Auxiliar para obter registro
 ranking* obter_registro_ranking(int equipe_id) {
     // 1. Busca registro existente
     for (int i = 0; i < ranking_tam; i++) {
@@ -56,7 +56,7 @@ ranking* obter_registro_ranking(int equipe_id) {
     return NULL;
 }
 
-// ?? FUNÇÃO PRINCIPAL: ATUALIZA O ESTADO DO RANKING
+// FUNÇÃO PRINCIPAL: ATUALIZA O ESTADO DO RANKING
 void atualizar_ranking(resultado *res) {
     if (res == NULL || res->vencedor_id == 0) return;
 

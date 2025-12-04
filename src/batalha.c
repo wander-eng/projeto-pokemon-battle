@@ -243,7 +243,6 @@ void verificar_nocaute(batalha *batalha_atual, pokemon *pkm_instancia, int num_e
             // A equipe tem substitutos, pede nova escolha
             int id_equipe = (num_equipe == 1) ? batalha_atual->equipe1_id : batalha_atual->equipe2_id;
             
-            pausar();
             limpar_tela();
             printf("Treinador da Equipe %d, seu Pokémon desmaiou. Escolha um substituto.\n", num_equipe);
 
@@ -292,13 +291,23 @@ void executar_turno_completo(batalha *batalha_atual) {
     limpar_tela();
     printf("====================== TURNO %d ======================\n", turno_num);
     // 2. Obter ponteiros de instância e moldes para facilitar o acesso
-    pokemon *pkm1 = obter_pokemon(batalha_atual->pokemon_ativo_eq1);
-    pokemon *pkm2 = obter_pokemon(batalha_atual->pokemon_ativo_eq2);
-    //Se algum Pokémon ativo for NULL, encerra
-    if (pkm1 == NULL || pkm2 == NULL) {
-        printf("ERRO: Pokémon ativo não encontrado. Encerrando turno.\n");
-        return; 
-    }
+	pokemon *pkm1 = obter_pokemon(batalha_atual->pokemon_ativo_eq1);
+	pokemon *pkm2 = obter_pokemon(batalha_atual->pokemon_ativo_eq2);
+	if (!pkm1 || !pkm2) {
+	    printf("ERRO CRÍTICO: Pokémon ativo inválido.\n");
+	    return;
+	}
+	pokedex *tpl1 = obter_pokedex(pkm1->id_pokedex);
+	pokedex *tpl2 = obter_pokedex(pkm2->id_pokedex);
+	if (!tpl1 || !tpl2) {
+	    printf("ERRO CRÍTICO: Template de Pokémon ausente.\n");
+	    return;
+	}
+    //Antes de prosseguir, imprimir recursos dos pokemons para auxiliar o usuário em suas escolhas.
+    printf("\n--- STATUS ATUAL ---\n");
+	printf("%s - HP: %d | SP: %d\n", tpl1->nome, pkm1->hp_atual, pkm1->sp_atual);
+	printf("%s - HP: %d | SP: %d\n", tpl2->nome, pkm2->hp_atual, pkm2->sp_atual);
+	printf("--------------------\n\n");
 	// 3. Escolha de Ações
     int acao1_id = perguntar_acao(pkm1->id_pokemon);
     int acao2_id = perguntar_acao(pkm2->id_pokemon);
@@ -314,23 +323,20 @@ void executar_turno_completo(batalha *batalha_atual) {
     // Verifica se o alvo (o mais lento) sobreviveu para o contra-ataque
     pokemon *pkm_lento = (ordem == 1) ? pkm2 : pkm1;
     
-    if (pkm_lento->vivo == 1) {
-        // 5b. CONTRA-ATAQUE / SEGUNDA AÇÃO
-        if (ordem == 1) { // Pkm 2 contra-ataca Pkm 1
-            aplicar_acao(batalha_atual, pkm2, pkm1, acao2_id, 2, &dano2);
-        } else { // Pkm 1 contra-ataca Pkm 2
-            aplicar_acao(batalha_atual, pkm1, pkm2, acao1_id, 1, &dano1);
-        }
-    } else {
-        printf("O Pokémon lento desmaiou e não pode contra-atacar!\n");
-    }
+	if (pkm_lento->vivo == 1) {
+	    // Contra-ataque normal
+	    if (ordem == 1) {
+	        aplicar_acao(batalha_atual, pkm2, pkm1, acao2_id, 2, &dano2);
+	    } else {
+	        aplicar_acao(batalha_atual, pkm1, pkm2, acao1_id, 1, &dano1);
+	    }
+	} 
  	// 6. Registro de Turno (Passo 8)
     registrar_turno(batalha_atual->id_batalha, turno_num, 
     pkm1->id_pokemon, pkm2->id_pokemon, 
     acao1_id, acao2_id, 
     dano1, dano2, ordem, 
     pkm1->hp_atual, pkm2->hp_atual);
-    pausar();
 }
 
 void encerrar_batalha(batalha *batalha_atual) {
@@ -338,7 +344,7 @@ void encerrar_batalha(batalha *batalha_atual) {
         printf("ERRO: Batalha inválida.\n");
         return;
     }
-	
+	limpar_tela();
     if (batalha_atual->pokemons_derrotados_eq1 == 3) {
         // Equipe 1 perdeu
         batalha_atual->vencedor_id = batalha_atual->equipe2_id;
@@ -352,8 +358,6 @@ void encerrar_batalha(batalha *batalha_atual) {
         batalha_atual->vencedor_id = 0;
         printf("\nBATALHA ENCERRADA SEM VENCEDOR CLARO.\n");
     }
-    
-    criar_resultado(batalha_atual);
 
     for (int e = 0; e < 2; e++) { //loop para ajudar pokemons da equipe 1 e depois equipe 2
         equipe *eq;
@@ -379,6 +383,7 @@ void encerrar_batalha(batalha *batalha_atual) {
         }
     }
     batalha_atual->status = 1; // Marca como finalizada
+    criar_resultado(batalha_atual);
     pausar();
 }
 
@@ -476,7 +481,7 @@ void aplicar_acao(batalha *batalha_atual, pokemon *atacante, pokemon *defensor, 
         
         pokedex *def_template = obter_pokedex(defensor->id_pokedex);
 
-        printf("%s usou %s, causou %d de dano em %s! (HP de %s: %d)\n", 
+        printf("%s usou %s, causou %d de dano em %s! (HP de %s: %d) \n", 
                atk_template->nome, acao_usada->nome, dano_calc, 
                def_template->nome, def_template->nome, defensor->hp_atual);
 
