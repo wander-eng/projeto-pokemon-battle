@@ -25,7 +25,7 @@ void menu_principal(){
 		printf("2. Gerenciar Pokedex\n"); 
 		printf("3. Gerenciar Equipes e seus Pokémons\n");
 		printf("4. Gerenciar Treinadores\n");		
-		printf("5. Menu de acoes\n");		
+		printf("5. Menu de ações\n");		
 		printf("6. Estatisticas\n");		
 		printf("7. Ranking\n");		
 		printf("0. Sair\n");	
@@ -165,14 +165,14 @@ void menu_historico_batalha(){
 		printf("=====================================================\n");
 		printf("===================MENU DE OPÇÕES:===================\n");
 		printf("1. Ver uma batalha em detalhes\n");
-		printf("2. Voltar ao menu anterior\n");
+		printf("0. Voltar ao menu anterior\n");
 		scanf("%d", &opcao);
 		limpar_buffer();
 		switch (opcao){
 			case 1:
 				menu_historico_batalha_esp();
 			break;
-			case 2:
+			case 0:
 				printf("Saindo...\n");
 			break;
 			default:
@@ -181,7 +181,7 @@ void menu_historico_batalha(){
 				continue;
 			break;
 		}
-	}while(opcao!=2);
+	}while(opcao!=0);
 }
 
 void menu_historico_batalha_esp(){
@@ -189,6 +189,7 @@ void menu_historico_batalha_esp(){
 	char continuar;
 	do{	
 		limpar_tela();
+		listar_batalhas();
 		printf("Informe o ID da batalha a ser conferida:\n");
 		scanf("%d",&opcao);
 		limpar_buffer();
